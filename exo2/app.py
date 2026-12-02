@@ -1,44 +1,46 @@
-# Slide 31 : dictionnaires,Slides32-33:liste de dictionnaires
+# liste de dictionnaires (vu dans le slide 32 et 33)
 C = [
     {"nom": "compte1", "solde": 1000},
     {"nom": "compte2", "solde": 500},
     {"nom": "compte3", "solde": 2000}
 ]
-# Slide 40 : fonction avec paramètres et return ,Slide 35:condition ,Le typage (c: dict, somme: float) est vu dans le slide 42
+# fonction avec paramètres et return (vu dans le slide 40),Le typage (c: dict, somme: float) est vu dans le slide 42
 def deposer(c: dict, somme: float):
-    if somme > 0:
+# opérateurs et conditions (vu dans le slide 34 et 35)
+    if somme > 0:                
         c["solde"] = c["solde"] + somme
     return {"compte": c["nom"], "solde": c["solde"]}
-# Slide 40 : fonction avec paramètres et return
-# Slides 34-35 : opérateurs et conditions
-def retirer(c: dict, somme: float):
-    if somme > 0 and somme <= c["solde"]:
+# on utilise une fonction (vu dans le slide 40)
+def retirer(c: dict, somme: float):      
+# opérateurs et conditions (vu dans le slide 34 et 35)
+    if somme > 0 and somme <= c["solde"]:    
         c["solde"] = c["solde"] - somme
     else:
         print("Retrait impossible")
     return {"compte": c["nom"], "solde": c["solde"]}
-# Slide 38 : boucle for
-# Slide 40 : fonction et return
-def afficher(c:list):
+ # fonction et return(vu dans le slide 40)
+def afficher(c:list):      
     total = 0
-    for compte in c:
+# Ici on utilise la boucle for(vu dans le slide 38)
+    for compte in c:      
         total = total + compte["solde"]
     return {"total":total}
-# Slides 35 et 38 : condition et boucle for
-# Slide 27 : append()
-# Slide 31 : dictionnaire
+# Slide 31 : ici on utilise un dictionnaire
 def filtre1000(c: list):
     resultat = []
-    for compte in c:
-        if compte["solde"] >= 1000:
-            resultat.append({
+# Ici on utilise la boucle for( vu dans le slide 38)
+    for compte in c:       
+# condition (vu dans le slide 35)               
+        if compte["solde"] >= 1000: 
+# ici on utilise append() ( vu dans le slide 27)   
+            resultat.append({         
                 "compte": compte["nom"],
                 "solde": compte["solde"]
             })
     return resultat
-# Slide 43 : fonction lambda
 def trier(c: list):
-    triee = sorted(c, key=lambda x: x["solde"], reverse=True)
+# fonction lambda (vu dan sle slide 42)
+    triee = sorted(c, key=lambda x: x["solde"], reverse=True) 
     resultat = []
     for compte in triee:
         resultat.append({
@@ -46,7 +48,7 @@ def trier(c: list):
             "solde": compte["solde"]
         })
     return resultat
-# Slide 55 : point d'entrée du programme
+# point d'entrée du programme (slide 55)
 if __name__ == "__main__":
     print(deposer(C[0], 500))
     print(retirer(C[1], 200))
@@ -55,3 +57,4 @@ if __name__ == "__main__":
     print(afficher(C))
     print(filtre1000(C))
     print(trier(C))
+    

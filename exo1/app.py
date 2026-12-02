@@ -17,7 +17,7 @@ def A(students: list) -> list:
         mat = etu[0]    
         note1 = etu[3]  
         note2 = etu[4]   
-        moyenne = ( note1+note2)/2 # 
+        moyenne = ( note1+note2)/2 
  # condition if / else (vu dans le slide 38) et appel de la fonction B (vu dans le slide 40)
         if B(moyenne):
             res = "ADMIS"
